@@ -1,0 +1,484 @@
+{
+  "project": "ZK-MemAuth-0.1",
+  "python_model": "SHA-256 + Ed25519 + ordinary Merkle tree",
+  "grid": {
+    "N": [
+      16,
+      64,
+      256,
+      1024
+    ],
+    "D": [
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "rows": [
+    {
+      "N": 16,
+      "D": 1,
+      "nodes_built": 16,
+      "dag_construction_ms": 0.194,
+      "manifest_generation_ms": 0.1632,
+      "manifest_verification_ms": 0.1981,
+      "grant_verification_ms": 0.080485,
+      "authorization_b0_ms": 0.1827,
+      "authorization_b1_ms": 0.3629,
+      "authorization_b2_ms": 0.4803,
+      "revocation_update_ms": 0.0876,
+      "peak_memory_mib": 0.0324,
+      "attack_counts": {
+        "b0": {
+          "allowed": 2,
+          "rejected": 2
+        },
+        "b1": {
+          "allowed": 1,
+          "rejected": 3
+        },
+        "b2": {
+          "allowed": 1,
+          "rejected": 3
+        }
+      },
+      "note": "plain Python SHA-256/Ed25519 reference measurements; not ZK or Halo2 performance"
+    },
+    {
+      "N": 16,
+      "D": 2,
+      "nodes_built": 16,
+      "dag_construction_ms": 0.2029,
+      "manifest_generation_ms": 0.1725,
+      "manifest_verification_ms": 0.2239,
+      "grant_verification_ms": 0.080778,
+      "authorization_b0_ms": 0.1618,
+      "authorization_b1_ms": 0.354,
+      "authorization_b2_ms": 0.4949,
+      "revocation_update_ms": 0.0966,
+      "peak_memory_mib": 0.0264,
+      "attack_counts": {
+        "b0": {
+          "allowed": 2,
+          "rejected": 2
+        },
+        "b1": {
+          "allowed": 1,
+          "rejected": 3
+        },
+        "b2": {
+          "allowed": 1,
+          "rejected": 3
+        }
+      },
+      "note": "plain Python SHA-256/Ed25519 reference measurements; not ZK or Halo2 performance"
+    },
+    {
+      "N": 16,
+      "D": 4,
+      "nodes_built": 16,
+      "dag_construction_ms": 0.2538,
+      "manifest_generation_ms": 0.1749,
+      "manifest_verification_ms": 0.1991,
+      "grant_verification_ms": 0.075778,
+      "authorization_b0_ms": 0.1352,
+      "authorization_b1_ms": 0.3092,
+      "authorization_b2_ms": 0.441,
+      "revocation_update_ms": 0.0751,
+      "peak_memory_mib": 0.0279,
+      "attack_counts": {
+        "b0": {
+          "allowed": 2,
+          "rejected": 2
+        },
+        "b1": {
+          "allowed": 1,
+          "rejected": 3
+        },
+        "b2": {
+          "allowed": 1,
+          "rejected": 3
+        }
+      },
+      "note": "plain Python SHA-256/Ed25519 reference measurements; not ZK or Halo2 performance"
+    },
+    {
+      "N": 16,
+      "D": 8,
+      "nodes_built": 16,
+      "dag_construction_ms": 0.1807,
+      "manifest_generation_ms": 0.1668,
+      "manifest_verification_ms": 0.2005,
+      "grant_verification_ms": 0.081123,
+      "authorization_b0_ms": 0.1398,
+      "authorization_b1_ms": 0.2957,
+      "authorization_b2_ms": 0.3988,
+      "revocation_update_ms": 0.0751,
+      "peak_memory_mib": 0.0246,
+      "attack_counts": {
+        "b0": {
+          "allowed": 2,
+          "rejected": 2
+        },
+        "b1": {
+          "allowed": 1,
+          "rejected": 3
+        },
+        "b2": {
+          "allowed": 1,
+          "rejected": 3
+        }
+      },
+      "note": "plain Python SHA-256/Ed25519 reference measurements; not ZK or Halo2 performance"
+    },
+    {
+      "N": 64,
+      "D": 1,
+      "nodes_built": 64,
+      "dag_construction_ms": 0.7274,
+      "manifest_generation_ms": 0.4787,
+      "manifest_verification_ms": 0.4598,
+      "grant_verification_ms": 0.079393,
+      "authorization_b0_ms": 0.1288,
+      "authorization_b1_ms": 0.5676,
+      "authorization_b2_ms": 1.237,
+      "revocation_update_ms": 0.0952,
+      "peak_memory_mib": 0.0941,
+      "attack_counts": {
+        "b0": {
+          "allowed": 2,
+          "rejected": 2
+        },
+        "b1": {
+          "allowed": 1,
+          "rejected": 3
+        },
+        "b2": {
+          "allowed": 1,
+          "rejected": 3
+        }
+      },
+      "note": "plain Python SHA-256/Ed25519 reference measurements; not ZK or Halo2 performance"
+    },
+    {
+      "N": 64,
+      "D": 2,
+      "nodes_built": 64,
+      "dag_construction_ms": 0.8083,
+      "manifest_generation_ms": 0.6756,
+      "manifest_verification_ms": 0.5039,
+      "grant_verification_ms": 0.078941,
+      "authorization_b0_ms": 0.1602,
+      "authorization_b1_ms": 0.6508,
+      "authorization_b2_ms": 1.2692,
+      "revocation_update_ms": 0.0878,
+      "peak_memory_mib": 0.0995,
+      "attack_counts": {
+        "b0": {
+          "allowed": 2,
+          "rejected": 2
+        },
+        "b1": {
+          "allowed": 1,
+          "rejected": 3
+        },
+        "b2": {
+          "allowed": 1,
+          "rejected": 3
+        }
+      },
+      "note": "plain Python SHA-256/Ed25519 reference measurements; not ZK or Halo2 performance"
+    },
+    {
+      "N": 64,
+      "D": 4,
+      "nodes_built": 64,
+      "dag_construction_ms": 1.118,
+      "manifest_generation_ms": 0.4381,
+      "manifest_verification_ms": 0.5173,
+      "grant_verification_ms": 0.077422,
+      "authorization_b0_ms": 0.2018,
+      "authorization_b1_ms": 0.6777,
+      "authorization_b2_ms": 1.4635,
+      "revocation_update_ms": 0.0916,
+      "peak_memory_mib": 0.1048,
+      "attack_counts": {
+        "b0": {
+          "allowed": 2,
+          "rejected": 2
+        },
+        "b1": {
+          "allowed": 1,
+          "rejected": 3
+        },
+        "b2": {
+          "allowed": 1,
+          "rejected": 3
+        }
+      },
+      "note": "plain Python SHA-256/Ed25519 reference measurements; not ZK or Halo2 performance"
+    },
+    {
+      "N": 64,
+      "D": 8,
+      "nodes_built": 64,
+      "dag_construction_ms": 1.0879,
+      "manifest_generation_ms": 0.4986,
+      "manifest_verification_ms": 0.5053,
+      "grant_verification_ms": 0.07859,
+      "authorization_b0_ms": 0.161,
+      "authorization_b1_ms": 0.5735,
+      "authorization_b2_ms": 1.6368,
+      "revocation_update_ms": 0.1074,
+      "peak_memory_mib": 0.11,
+      "attack_counts": {
+        "b0": {
+          "allowed": 2,
+          "rejected": 2
+        },
+        "b1": {
+          "allowed": 1,
+          "rejected": 3
+        },
+        "b2": {
+          "allowed": 1,
+          "rejected": 3
+        }
+      },
+      "note": "plain Python SHA-256/Ed25519 reference measurements; not ZK or Halo2 performance"
+    },
+    {
+      "N": 256,
+      "D": 1,
+      "nodes_built": 256,
+      "dag_construction_ms": 2.8257,
+      "manifest_generation_ms": 1.8809,
+      "manifest_verification_ms": 1.7809,
+      "grant_verification_ms": 0.080879,
+      "authorization_b0_ms": 0.2162,
+      "authorization_b1_ms": 2.2125,
+      "authorization_b2_ms": 5.5145,
+      "revocation_update_ms": 0.1068,
+      "peak_memory_mib": 0.3989,
+      "attack_counts": {
+        "b0": {
+          "allowed": 2,
+          "rejected": 2
+        },
+        "b1": {
+          "allowed": 1,
+          "rejected": 3
+        },
+        "b2": {
+          "allowed": 1,
+          "rejected": 3
+        }
+      },
+      "note": "plain Python SHA-256/Ed25519 reference measurements; not ZK or Halo2 performance"
+    },
+    {
+      "N": 256,
+      "D": 2,
+      "nodes_built": 256,
+      "dag_construction_ms": 3.6702,
+      "manifest_generation_ms": 2.0081,
+      "manifest_verification_ms": 1.7191,
+      "grant_verification_ms": 0.077676,
+      "authorization_b0_ms": 0.1408,
+      "authorization_b1_ms": 2.2194,
+      "authorization_b2_ms": 7.7824,
+      "revocation_update_ms": 0.1202,
+      "peak_memory_mib": 0.4271,
+      "attack_counts": {
+        "b0": {
+          "allowed": 2,
+          "rejected": 2
+        },
+        "b1": {
+          "allowed": 1,
+          "rejected": 3
+        },
+        "b2": {
+          "allowed": 1,
+          "rejected": 3
+        }
+      },
+      "note": "plain Python SHA-256/Ed25519 reference measurements; not ZK or Halo2 performance"
+    },
+    {
+      "N": 256,
+      "D": 4,
+      "nodes_built": 256,
+      "dag_construction_ms": 4.7035,
+      "manifest_generation_ms": 1.846,
+      "manifest_verification_ms": 1.8633,
+      "grant_verification_ms": 0.083206,
+      "authorization_b0_ms": 0.3002,
+      "authorization_b1_ms": 1.8947,
+      "authorization_b2_ms": 8.8472,
+      "revocation_update_ms": 0.091,
+      "peak_memory_mib": 0.4559,
+      "attack_counts": {
+        "b0": {
+          "allowed": 2,
+          "rejected": 2
+        },
+        "b1": {
+          "allowed": 1,
+          "rejected": 3
+        },
+        "b2": {
+          "allowed": 1,
+          "rejected": 3
+        }
+      },
+      "note": "plain Python SHA-256/Ed25519 reference measurements; not ZK or Halo2 performance"
+    },
+    {
+      "N": 256,
+      "D": 8,
+      "nodes_built": 256,
+      "dag_construction_ms": 4.7051,
+      "manifest_generation_ms": 1.7207,
+      "manifest_verification_ms": 1.7427,
+      "grant_verification_ms": 0.078913,
+      "authorization_b0_ms": 0.2089,
+      "authorization_b1_ms": 2.0489,
+      "authorization_b2_ms": 9.7512,
+      "revocation_update_ms": 0.0914,
+      "peak_memory_mib": 0.4693,
+      "attack_counts": {
+        "b0": {
+          "allowed": 2,
+          "rejected": 2
+        },
+        "b1": {
+          "allowed": 1,
+          "rejected": 3
+        },
+        "b2": {
+          "allowed": 1,
+          "rejected": 3
+        }
+      },
+      "note": "plain Python SHA-256/Ed25519 reference measurements; not ZK or Halo2 performance"
+    },
+    {
+      "N": 1024,
+      "D": 1,
+      "nodes_built": 1024,
+      "dag_construction_ms": 13.656,
+      "manifest_generation_ms": 7.2133,
+      "manifest_verification_ms": 6.5426,
+      "grant_verification_ms": 0.075239,
+      "authorization_b0_ms": 0.1393,
+      "authorization_b1_ms": 6.9993,
+      "authorization_b2_ms": 51.0599,
+      "revocation_update_ms": 0.1571,
+      "peak_memory_mib": 1.682,
+      "attack_counts": {
+        "b0": {
+          "allowed": 2,
+          "rejected": 2
+        },
+        "b1": {
+          "allowed": 1,
+          "rejected": 3
+        },
+        "b2": {
+          "allowed": 1,
+          "rejected": 3
+        }
+      },
+      "note": "plain Python SHA-256/Ed25519 reference measurements; not ZK or Halo2 performance"
+    },
+    {
+      "N": 1024,
+      "D": 2,
+      "nodes_built": 1024,
+      "dag_construction_ms": 18.9422,
+      "manifest_generation_ms": 7.1315,
+      "manifest_verification_ms": 6.6262,
+      "grant_verification_ms": 0.076051,
+      "authorization_b0_ms": 0.1474,
+      "authorization_b1_ms": 6.8423,
+      "authorization_b2_ms": 75.8575,
+      "revocation_update_ms": 0.0959,
+      "peak_memory_mib": 1.8005,
+      "attack_counts": {
+        "b0": {
+          "allowed": 2,
+          "rejected": 2
+        },
+        "b1": {
+          "allowed": 1,
+          "rejected": 3
+        },
+        "b2": {
+          "allowed": 1,
+          "rejected": 3
+        }
+      },
+      "note": "plain Python SHA-256/Ed25519 reference measurements; not ZK or Halo2 performance"
+    },
+    {
+      "N": 1024,
+      "D": 4,
+      "nodes_built": 1024,
+      "dag_construction_ms": 24.0199,
+      "manifest_generation_ms": 7.3292,
+      "manifest_verification_ms": 6.4343,
+      "grant_verification_ms": 0.07514,
+      "authorization_b0_ms": 0.1795,
+      "authorization_b1_ms": 7.0428,
+      "authorization_b2_ms": 93.0557,
+      "revocation_update_ms": 0.0949,
+      "peak_memory_mib": 1.9174,
+      "attack_counts": {
+        "b0": {
+          "allowed": 2,
+          "rejected": 2
+        },
+        "b1": {
+          "allowed": 1,
+          "rejected": 3
+        },
+        "b2": {
+          "allowed": 1,
+          "rejected": 3
+        }
+      },
+      "note": "plain Python SHA-256/Ed25519 reference measurements; not ZK or Halo2 performance"
+    },
+    {
+      "N": 1024,
+      "D": 8,
+      "nodes_built": 1024,
+      "dag_construction_ms": 27.2474,
+      "manifest_generation_ms": 7.305,
+      "manifest_verification_ms": 7.0331,
+      "grant_verification_ms": 0.077865,
+      "authorization_b0_ms": 0.1514,
+      "authorization_b1_ms": 7.0261,
+      "authorization_b2_ms": 113.6395,
+      "revocation_update_ms": 0.1734,
+      "peak_memory_mib": 1.9761,
+      "attack_counts": {
+        "b0": {
+          "allowed": 2,
+          "rejected": 2
+        },
+        "b1": {
+          "allowed": 1,
+          "rejected": 3
+        },
+        "b2": {
+          "allowed": 1,
+          "rejected": 3
+        }
+      },
+      "note": "plain Python SHA-256/Ed25519 reference measurements; not ZK or Halo2 performance"
+    }
+  ]
+}

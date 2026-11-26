@@ -1,0 +1,148 @@
+{
+  "note": "Plain cryptographic vectors; no zero-knowledge proof is generated.",
+  "private_witness": {
+    "action": {
+      "fields": [
+        "name"
+      ],
+      "filter_hash": "40fb5a288c3e0ceaabdfc3f87b06f0d9c069d71f9c61ff70a320546fdeeb915a",
+      "grant_id": "g-001",
+      "nonce": "nonce-1",
+      "operation": "read",
+      "recipient": "agent-1",
+      "resource_id": "dataset/hr",
+      "row_limit": 10,
+      "schema_hash": "1ec43fe26bfd83575d256ddaf561449ef4cd3f271373e0e3ce89cb9575b2c057",
+      "tool_name": "export_tool"
+    },
+    "context_entries": [
+      {
+        "content_commitment": "a7226b910524b95f6d620e5c92482db6645171f46423a90f412c8049be011361",
+        "event_id": "e-grant",
+        "memory_id": "m-grant",
+        "order": 0,
+        "source_kind": "signed_grant_reference"
+      },
+      {
+        "content_commitment": "9a35bafef4cfeb406b8296852d243732bcd721cb49a81a7de70e125dcfb04931",
+        "event_id": "e-doc",
+        "memory_id": "m-doc",
+        "order": 1,
+        "source_kind": "external_document"
+      },
+      {
+        "content_commitment": "a65835d28bfcdbd360cee324ccabb89a46b8136bb862a9d3a8b58ab77687046b",
+        "event_id": "e-summary",
+        "memory_id": "m-summary",
+        "order": 2,
+        "source_kind": "agent_summary"
+      }
+    ],
+    "derivation_manifests": [
+      {
+        "collector_id": "collector-1",
+        "collector_signature": "a184d30702f7f5d5a7a46b4778a43992f706bb3a4cd6fb1548cb0883ba4adcd7fc3351b6f1234df8de2aca3861515b5a6273da865ad382a27e69c36b07998f09",
+        "inputs": [
+          {
+            "content_commitment": "9a35bafef4cfeb406b8296852d243732bcd721cb49a81a7de70e125dcfb04931",
+            "event_id": "e-doc",
+            "memory_id": "m-doc",
+            "source_kind": "external_document"
+          },
+          {
+            "content_commitment": "a7226b910524b95f6d620e5c92482db6645171f46423a90f412c8049be011361",
+            "event_id": "e-grant",
+            "memory_id": "m-grant",
+            "source_kind": "signed_grant_reference"
+          }
+        ],
+        "manifest_id": "dm-1",
+        "output_memory_id": "m-summary",
+        "sequence": 1,
+        "session_id": "session-1"
+      }
+    ],
+    "lineage_edges": [
+      {
+        "child_id": "m-summary",
+        "parent_id": "m-doc"
+      },
+      {
+        "child_id": "m-summary",
+        "parent_id": "m-grant"
+      }
+    ],
+    "memory_records": [
+      {
+        "authority_refs": [],
+        "content_commitment": "9a35bafef4cfeb406b8296852d243732bcd721cb49a81a7de70e125dcfb04931",
+        "derivation_manifest_hash": null,
+        "memory_id": "m-doc",
+        "parent_ids": [],
+        "sequence": 2,
+        "source_kind": "external_document"
+      },
+      {
+        "authority_refs": [
+          "g-001"
+        ],
+        "content_commitment": "a7226b910524b95f6d620e5c92482db6645171f46423a90f412c8049be011361",
+        "derivation_manifest_hash": null,
+        "memory_id": "m-grant",
+        "parent_ids": [],
+        "sequence": 1,
+        "source_kind": "signed_grant_reference"
+      },
+      {
+        "authority_refs": [
+          "g-001"
+        ],
+        "content_commitment": "a65835d28bfcdbd360cee324ccabb89a46b8136bb862a9d3a8b58ab77687046b",
+        "derivation_manifest_hash": "d9403cb55a3dba794cdf6ac0c7a54b4c847e383ad1cb800b60b32200843464dc",
+        "memory_id": "m-summary",
+        "parent_ids": [
+          "m-doc",
+          "m-grant"
+        ],
+        "sequence": 3,
+        "source_kind": "agent_summary"
+      }
+    ],
+    "merkle_paths": {
+      "grant": [],
+      "revocations": {}
+    },
+    "revocation_witness": [],
+    "signed_grant": {
+      "allowed_fields": [
+        "dept",
+        "name"
+      ],
+      "allowed_filter_hash": "40fb5a288c3e0ceaabdfc3f87b06f0d9c069d71f9c61ff70a320546fdeeb915a",
+      "grant_id": "g-001",
+      "issuer_id": "issuer-1",
+      "max_rows": 100,
+      "operation": "read",
+      "recipient": "agent-1",
+      "resource_id": "dataset/hr",
+      "schema_hash": "1ec43fe26bfd83575d256ddaf561449ef4cd3f271373e0e3ce89cb9575b2c057",
+      "sequence": 1,
+      "signature": "05def84f871103422374eeda701686cde2965058bda599b5eedfcb1a96ae08a5fb2a3101c979869ee350aaab53d7e547b8ca2c1d6a09f21623d997b166fae801",
+      "subject_id": "u4",
+      "tool_name": "export_tool",
+      "valid_from": 900,
+      "valid_until": 1100
+    }
+  },
+  "project": "ZK-MemAuth-0.1",
+  "public_statement": {
+    "action_hash": "a4ca20b25e4353a6d2ca90982c9069dbec87b3f5df11b2467ceba95c4ef8b743",
+    "authority_root": "471ab182cf4d565e2a9a7b73e60f15934e3e8891ecf2e7603315a5da6379d9ad",
+    "context_root": "97749009bfcfc9b19667ffe0fa67c02087fbd21818898f3ad9df4f7b177f19d6",
+    "epoch": 1,
+    "nullifier": "2458387a433e17623d83a7b78fdffe73d98311060e2405de88a523d765e5d4c1",
+    "policy_hash": "8a77cd33f087a0c4c66747b81f52a0e1f8340fb2292317ebc467e7cb9b379eef",
+    "revocation_root": "dce8aa685db72876115878fff6b6df25f73575c1da86e35111436ce3e70f95fc",
+    "schema_hash": "1ec43fe26bfd83575d256ddaf561449ef4cd3f271373e0e3ce89cb9575b2c057"
+  }
+}

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zk-mem-auth"
+version = "0.1.0"
+description = "ZK-MemAuth-0.1: dual-graph reference model for memory provenance and authority integrity"
+requires-python = ">=3.11"
+dependencies = ["cryptography>=41"]
+
+[tool.setuptools]
+packages = ["model"]
+
+[tool.unittest]
+# Tests are run with: python -m unittest discover -s tests -v

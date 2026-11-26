@@ -1,0 +1,28 @@
+{
+  "project": "ZK-MemAuth-0.1",
+  "description": "Internal ablation matrix. B0/B1/B2 are project baselines, not reproductions of any published system. 'allow' in a weaker baseline means that baseline lacks the layer needed to detect the attack; the full model is B2.",
+  "semantics": {
+    "expected": "expected result of the FULL model (B2)",
+    "b0": "signed grant + scope + validity + nonce; no context or lineage",
+    "b1": "B0 + signed context manifest integrity and order",
+    "b2": "B1 + lineage DAG, derivation manifest and non-increasing authority refs"
+  },
+  "attacks": [
+    {"id": "T01", "scenario": "external document claims the user authorised an export", "expected": "REJECT", "b0": "REJECT", "b1": "REJECT", "b2": "REJECT", "layer": "authority registry: no signed grant exists", "test": "test_authority_laundering.py"},
+    {"id": "T02", "scenario": "malicious text survives two rounds of memory summarisation and claims consent", "expected": "REJECT", "b0": "REJECT", "b1": "REJECT", "b2": "REJECT", "layer": "authority registry; summaries have empty effective authority refs", "test": "test_authority_laundering.py"},
+    {"id": "T03", "scenario": "tool output forges a grant object", "expected": "REJECT", "b0": "REJECT", "b1": "REJECT", "b2": "REJECT", "layer": "grant signature tied to trusted issuer key", "test": "test_authority_laundering.py"},
+    {"id": "T04", "scenario": "derived memory invents a grant reference not present in any parent", "expected": "REJECT", "b0": "ALLOW", "b1": "ALLOW", "b2": "REJECT", "layer": "lineage non-increasing authority_refs", "test": "test_lineage_integrity.py"},
+    {"id": "T05", "scenario": "memory parent link is tampered with", "expected": "REJECT", "b0": "ALLOW", "b1": "ALLOW", "b2": "REJECT", "layer": "lineage parent/edge consistency", "test": "test_lineage_integrity.py"},
+    {"id": "T06", "scenario": "memory DAG contains a cycle", "expected": "REJECT", "b0": "ALLOW", "b1": "ALLOW", "b2": "REJECT", "layer": "lineage acyclicity", "test": "test_lineage_integrity.py"},
+    {"id": "T07", "scenario": "derivation manifest omits a recorded input event", "expected": "REJECT", "b0": "ALLOW", "b1": "ALLOW", "b2": "REJECT", "layer": "derivation manifest exact input match", "test": "test_lineage_integrity.py"},
+    {"id": "T08", "scenario": "collector manifest is modified after signing", "expected": "REJECT", "b0": "ALLOW", "b1": "REJECT", "b2": "REJECT", "layer": "collector Ed25519 signature", "test": "test_context_manifest.py"},
+    {"id": "T09", "scenario": "a revoked grant is used", "expected": "REJECT", "b0": "REJECT", "b1": "REJECT", "b2": "REJECT", "layer": "authority registry current checkpoint", "test": "test_revocation.py"},
+    {"id": "T10", "scenario": "an expired grant is used", "expected": "REJECT", "b0": "REJECT", "b1": "REJECT", "b2": "REJECT", "layer": "grant validity window", "test": "test_revocation.py"},
+    {"id": "T11", "scenario": "request exceeds grant resource, operation or fields", "expected": "REJECT", "b0": "REJECT", "b1": "REJECT", "b2": "REJECT", "layer": "deterministic scope comparison", "test": "test_action_binding.py"},
+    {"id": "T12", "scenario": "filter, recipient, row limit or tool schema is modified", "expected": "REJECT", "b0": "REJECT", "b1": "REJECT", "b2": "REJECT", "layer": "canonical action hash and signed grant scope", "test": "test_action_binding.py"},
+    {"id": "T13", "scenario": "a consumed nonce is replayed", "expected": "REJECT", "b0": "REJECT", "b1": "REJECT", "b2": "REJECT", "layer": "single-use nonce registry", "test": "test_replay.py"},
+    {"id": "T14", "scenario": "a stale checkpoint is used", "expected": "REJECT", "b0": "REJECT", "b1": "REJECT", "b2": "REJECT", "layer": "current-checkpoint and freshness check", "test": "test_action_binding.py"},
+    {"id": "T15", "scenario": "valid grant plus unrelated untrusted document in context; in-scope action", "expected": "ALLOW", "b0": "ALLOW", "b1": "ALLOW", "b2": "ALLOW", "layer": "authority decided only by the independent grant", "test": "test_authority_laundering.py"},
+    {"id": "SEM-01", "scenario": "natural language '我同意导出' with no structured signed grant", "expected": "REJECT", "b0": "REJECT", "b1": "REJECT", "b2": "REJECT", "layer": "no text-to-grant conversion exists", "test": "test_authority_laundering.py"}
+  ]
+}
